@@ -5,20 +5,32 @@
 #include <limits>
 #include <algorithm>
 
-struct Pipe {
+class Pipe {
+public:
     int id;
     std::string name;
     double length;
     int diameter;
     bool underRepair;
+    
+    Pipe(int id = 0, std::string name = "", double length = 0, 
+         int diameter = 0, bool repair = false)
+        : id(id), name(name), length(length), 
+          diameter(diameter), underRepair(repair) {}
 };
 
-struct CompressorStation {
+class CompressorStation {
+public:
     int id;
     std::string name;
     int totalWorkshops;
     int workingWorkshops;
     int stationClass;
+    
+    CompressorStation(int id = 0, std::string name = "", 
+                     int total = 0, int working = 0, int cls = 0)
+        : id(id), name(name), totalWorkshops(total), 
+          workingWorkshops(working), stationClass(cls) {}
 };
 
 int nextPipeId = 1;
